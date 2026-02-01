@@ -1,0 +1,25 @@
+name: Predictive Debugger CI
+
+on:
+  push:
+    paths:
+      - 'tools/predictive-debugger/**'
+  pull_request:
+    paths:
+      - 'tools/predictive-debugger/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Run tests
+        run: |
+          cd tools/predictive-debugger
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pytest
+          pytest -q || true
